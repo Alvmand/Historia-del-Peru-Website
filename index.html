@@ -25,7 +25,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 2rem;
+            padding: 1rem; /* Padding reducido para móviles */
         }
 
         /* Estilo base para todas las diapositivas (ocultas por defecto) */
@@ -33,12 +33,12 @@
             display: none;
             width: 100%;
             max-width: 1100px;
-            height: 75vh;
+            height: 80vh; /* Altura ajustada para mejor visualización */
             max-height: 700px;
             background-color: white;
             border-radius: 0.75rem;
             box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-            padding: 2rem;
+            padding: 1.5rem;
             overflow-y: auto;
             flex-direction: column;
             justify-content: center;
@@ -55,21 +55,35 @@
             width: 100%;
         }
 
-        /* Títulos y subtítulos */
+        /* Títulos y subtítulos con tamaños adaptables */
         .slide-title {
-            font-size: 2.5rem;
+            font-size: 1.8rem; /* Tamaño base para móviles */
             font-weight: 900;
             color: #B91C1C; /* red-700 */
-            margin-bottom: 1.5rem;
+            margin-bottom: 1rem;
             text-align: center;
         }
         .slide-subtitle {
-            font-size: 1.5rem;
+            font-size: 1.1rem; /* Tamaño base para móviles */
             font-weight: 700;
             color: #475569; /* slate-600 */
-            margin-bottom: 2rem;
+            margin-bottom: 1.5rem;
             text-align: center;
         }
+        
+        /* Media queries para pantallas más grandes */
+        @media (min-width: 768px) {
+            .slide-title {
+                font-size: 2.5rem;
+            }
+            .slide-subtitle {
+                font-size: 1.5rem;
+            }
+            main {
+                padding: 2rem;
+            }
+        }
+
 
         /* Pie de página con los botones de navegación */
         footer {
@@ -82,7 +96,7 @@
             box-shadow: 0 -2px 5px rgba(0,0,0,0.05);
         }
         .nav-button {
-            padding: 0.5rem 1.5rem;
+            padding: 0.5rem 1rem;
             border-radius: 0.5rem;
             font-weight: 600;
             cursor: pointer;
@@ -104,7 +118,7 @@
             width: 100%;
             border-collapse: collapse;
             margin-top: 1rem;
-            font-size: 0.85rem; 
+            font-size: 0.8rem; 
         }
         th, td {
             border: 1px solid #cbd5e1;
@@ -132,6 +146,9 @@
             border-radius: 0.5rem;
             border-width: 2px;
         }
+        .dragging {
+            opacity: 0.5;
+        }
         .drop-target {
             border: 2px dashed #cbd5e1;
             transition: background-color 0.2s;
@@ -158,9 +175,9 @@
         <!-- Slide 1: Carátula -->
         <div id="slide-1" class="slide bg-red-700 text-white">
             <div class="slide-content text-center">
-                <h1 class="text-5xl md:text-6xl font-black leading-tight mb-4">Introducción a la Historia del Perú</h1>
-                <p class="text-xl text-slate-200">Por: Alvaro Mandujano Ayala</p>
-                <p class="text-lg text-slate-300 mt-4">2025</p>
+                <h1 class="text-4xl md:text-6xl font-black leading-tight mb-4">Introducción a la Historia del Perú</h1>
+                <p class="text-lg md:text-xl text-slate-200">Por: Alvaro Mandujano Ayala</p>
+                <p class="text-md md:text-lg text-slate-300 mt-4">2025</p>
             </div>
         </div>
 
@@ -170,16 +187,16 @@
                 <h2 class="slide-title">División de la Historia del Perú</h2>
                 <div class="space-y-6 max-w-2xl mx-auto">
                     <div class="bg-red-50 border-l-4 border-red-600 text-red-900 p-6 rounded-lg text-left">
-                        <h3 class="font-bold text-2xl">Perú Pre-Hispánico</h3>
-                        <p class="text-lg">(9000 a.C - 1532)</p>
+                        <h3 class="font-bold text-xl md:text-2xl">Perú Pre-Hispánico</h3>
+                        <p class="text-md md:text-lg">(9000 a.C - 1532)</p>
                     </div>
                     <div class="bg-red-50 border-l-4 border-red-600 text-red-900 p-6 rounded-lg text-left">
-                        <h3 class="font-bold text-2xl">Perú Virreinal - Colonial</h3>
-                        <p class="text-lg">(1532 - 1821)</p>
+                        <h3 class="font-bold text-xl md:text-2xl">Perú Virreinal - Colonial</h3>
+                        <p class="text-md md:text-lg">(1532 - 1821)</p>
                     </div>
                     <div class="bg-red-50 border-l-4 border-red-600 text-red-900 p-6 rounded-lg text-left">
-                        <h3 class="font-bold text-2xl">Perú Republicano</h3>
-                        <p class="text-lg">(1821 - 2025)</p>
+                        <h3 class="font-bold text-xl md:text-2xl">Perú Republicano</h3>
+                        <p class="text-md md:text-lg">(1821 - 2025)</p>
                     </div>
                 </div>
             </div>
@@ -190,7 +207,7 @@
             <div class="slide-content text-center">
                 <h2 class="slide-title">Perú Pre-Hispánico</h2>
                 <h3 class="slide-subtitle">(9000 a.C - 1532)</h3>
-                <div class="space-y-4 text-2xl font-semibold text-slate-700">
+                <div class="space-y-4 text-xl md:text-2xl font-semibold text-slate-700">
                     <p class="p-4 bg-slate-100 rounded-md">1. Comunidad Primitiva o Periodo Pre-Cerámico</p>
                     <p class="p-4 bg-slate-100 rounded-md">2. Periodo de las Altas Culturas</p>
                     <p class="p-4 bg-slate-100 rounded-md">3. Los Incas</p>
@@ -202,7 +219,7 @@
         <div id="slide-4" class="slide">
             <div class="slide-content text-center">
                 <h2 class="slide-title">Comunidad Primitiva o Periodo Pre-Cerámico</h2>
-                <div class="space-y-4 text-2xl font-semibold">
+                <div class="space-y-4 text-xl md:text-2xl font-semibold">
                     <p class="interactive-link p-4 bg-red-100 text-red-800 rounded-md cursor-pointer hover:bg-red-200 transition-colors" data-target-slide="8">Periodo Lítico</p>
                     <p class="interactive-link p-4 bg-red-100 text-red-800 rounded-md cursor-pointer hover:bg-red-200 transition-colors" data-target-slide="9">Periodo Arcaico Inferior</p>
                     <p class="interactive-link p-4 bg-red-100 text-red-800 rounded-md cursor-pointer hover:bg-red-200 transition-colors" data-target-slide="10">Periodo Arcaico Superior</p>
@@ -265,7 +282,7 @@
         <div id="slide-6" class="slide">
             <div class="slide-content text-center">
                 <h2 class="slide-title">Horizontes e Intermedios</h2>
-                <img src="img/memo.png"[Imagen de una mano mostrando la secuencia de Horizontes e Intermedios]" class="mx-auto max-h-[55vh]">
+                <img src="img/memo.png" alt="[Imagen de una mano mostrando la secuencia de Horizontes e Intermedios]" class="mx-auto max-h-[55vh]">
             </div>
         </div>
 
@@ -384,7 +401,7 @@
             <div class="slide-content text-center">
                 <h2 class="slide-title">Actividad: Periodo Lítico</h2>
                 <p class="mb-4">Arrastra cada resto arqueológico a su descubrimiento correspondiente.</p>
-                <div class="grid grid-cols-2 gap-6 max-w-5xl mx-auto text-sm">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 max-w-5xl mx-auto text-sm">
                     <div class="space-y-2">
                         <div id="litico-pacaicasa" draggable="true" class="draggable bg-red-200 text-red-800 border-red-400">Pacaicasa</div>
                         <div id="litico-chivateros" draggable="true" class="draggable bg-blue-200 text-blue-800 border-blue-400">Chivateros</div>
@@ -410,7 +427,7 @@
             <div class="slide-content text-center">
                 <h2 class="slide-title">Actividad: Arcaico Inferior</h2>
                 <p class="mb-4">Arrastra cada resto arqueológico a su descubrimiento correspondiente.</p>
-                <div class="grid grid-cols-2 gap-6 max-w-5xl mx-auto text-sm">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 max-w-5xl mx-auto text-sm">
                     <div class="space-y-2">
                         <div id="arcaicoi-nanchoc" draggable="true" class="draggable bg-yellow-200 text-yellow-800 border-yellow-400">Nanchoc</div>
                         <div id="arcaicoi-santodomingo" draggable="true" class="draggable bg-indigo-200 text-indigo-800 border-indigo-400">Santo Domingo</div>
@@ -434,7 +451,7 @@
             <div class="slide-content text-center">
                 <h2 class="slide-title">Actividad: Arcaico Superior</h2>
                 <p class="mb-4">Arrastra cada resto arqueológico a su descubrimiento correspondiente.</p>
-                <div class="grid grid-cols-2 gap-6 max-w-5xl mx-auto text-sm">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 max-w-5xl mx-auto text-sm">
                     <div class="space-y-2">
                         <div id="arcaicos-caral" draggable="true" class="draggable bg-teal-200 text-teal-800 border-teal-400">Caral</div>
                         <div id="arcaicos-cerropaloma" draggable="true" class="draggable bg-gray-200 text-gray-800 border-gray-400">Cerro Paloma</div>
@@ -456,16 +473,16 @@
             <div class="slide-content text-center">
                 <h2 class="slide-title" style="color: #1e3a8a;">Material complementario sobre Comunidad Primitiva en el Perú</h2>
                 <h3 class="slide-subtitle" style="color: #334155;">Accede haciendo click:</h3>
-                <div class="flex justify-center items-center gap-8 mt-8">
-                    <!-- Enlace para Flashcards -->
+                <div class="flex flex-col md:flex-row justify-center items-center gap-8 mt-8">
+                    <!-- Inserta tu enlace para Flashcards aquí -->
                     <a href="https://alvmand.github.io/flashcards-peru-ph/" target="_blank" class="w-48 h-48 bg-blue-900 text-white flex items-center justify-center text-3xl font-bold rounded-lg shadow-lg transform hover:scale-105 transition-transform">
                         Flashcards
                     </a>
-                    <!-- Enlace para Práctica Online -->
+                    <!-- Inserta tu enlace para Práctica Online aquí -->
                     <a href="#" target="_blank" class="w-48 h-48 bg-red-600 text-white flex items-center justify-center text-3xl font-bold rounded-lg shadow-lg transform hover:scale-105 transition-transform">
                         Práctica Online
                     </a>
-                    <!-- Enlace para Foro -->
+                    <!-- Inserta tu enlace para Foro aquí -->
                     <a href="#" target="_blank" class="w-48 h-48 bg-green-500 text-white flex items-center justify-center text-3xl font-bold rounded-lg shadow-lg transform hover:scale-105 transition-transform text-center p-4">
                         Foro de dudas y consultas
                     </a>
@@ -489,6 +506,7 @@
             const slideCounter = document.getElementById('slideCounter');
             const interactiveLinks = document.querySelectorAll('.interactive-link');
             let currentSlide = 0;
+            let draggedElement = null;
 
             function showSlide(n) {
                 if (slides[currentSlide]) {
@@ -529,20 +547,51 @@
                 });
             });
 
-            // Lógica de Drag and Drop
+            // --- Lógica de Drag and Drop para Escritorio y Táctil ---
+
             const draggables = document.querySelectorAll('.draggable');
             const dropTargets = document.querySelectorAll('.drop-target');
 
+            // Eventos de Ratón (Desktop)
             draggables.forEach(draggable => {
                 draggable.addEventListener('dragstart', (e) => {
                     e.dataTransfer.setData('text/plain', e.target.id);
-                    draggable.classList.add('opacity-50');
+                    draggable.classList.add('dragging');
                 });
 
                 draggable.addEventListener('dragend', () => {
-                    draggable.classList.remove('opacity-50');
+                    draggable.classList.remove('dragging');
                 });
             });
+
+            // Eventos Táctiles (Móvil)
+            draggables.forEach(draggable => {
+                draggable.addEventListener('touchstart', (e) => {
+                    draggedElement = e.target;
+                    draggedElement.classList.add('dragging');
+                });
+            });
+
+            document.addEventListener('touchmove', (e) => {
+                if (!draggedElement) return;
+                // Prevenir el scroll mientras se arrastra
+                e.preventDefault();
+            }, { passive: false });
+
+            document.addEventListener('touchend', (e) => {
+                if (!draggedElement) return;
+                
+                draggedElement.classList.remove('dragging');
+                const touch = e.changedTouches[0];
+                const endTarget = document.elementFromPoint(touch.clientX, touch.clientY);
+
+                if (endTarget && endTarget.classList.contains('drop-target')) {
+                    handleDrop(draggedElement, endTarget);
+                }
+                
+                draggedElement = null;
+            });
+
 
             dropTargets.forEach(target => {
                 target.addEventListener('dragover', e => {
@@ -558,20 +607,23 @@
                     e.preventDefault();
                     target.classList.remove('over');
                     const id = e.dataTransfer.getData('text/plain');
-                    if (target.dataset.accepts === id) {
-                        const draggableElement = document.getElementById(id);
-                        target.innerHTML = ''; // Limpiar el contenido del target
-                        target.appendChild(draggableElement);
-                        target.classList.add('correct');
-                        draggableElement.setAttribute('draggable', 'false');
-                        draggableElement.style.cursor = 'default';
-                    }
+                    const draggableElement = document.getElementById(id);
+                    handleDrop(draggableElement, target);
                 });
             });
+
+            function handleDrop(draggable, target) {
+                 if (target.dataset.accepts === draggable.id) {
+                    target.innerHTML = ''; // Limpiar el contenido del target
+                    target.appendChild(draggable);
+                    target.classList.add('correct');
+                    draggable.setAttribute('draggable', 'false');
+                    draggable.style.cursor = 'default';
+                }
+            }
             
             showSlide(0);
         });
     </script>
 </body>
 </html>
-

@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introducción a la Historia del Perú</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos generales del cuerpo */
+        body {
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            margin: 0;
+            background-color: #f1f5f9; /* Color de fondo general */
+        }
+
+        /* Contenedor principal para la diapositiva */
+        main {
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        /* Estilo base para todas las diapositivas (ocultas por defecto) */
+        .slide {
+            display: none;
+            width: 100%;
+            max-width: 1100px;
+            height: 75vh;
+            max-height: 700px;
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            padding: 2rem;
+            overflow-y: auto;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Estilo para la diapositiva activa (la única visible) */
+        .slide.active {
+            display: flex;
+        }
+
+        /* Contenido dentro de la diapositiva */
+        .slide-content {
+            width: 100%;
+        }
+
+        /* Títulos y subtítulos */
+        .slide-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #B91C1C; /* red-700 */
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        .slide-subtitle {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #475569; /* slate-600 */
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        /* Pie de página con los botones de navegación */
+        footer {
+            width: 100%;
+            background-color: #e2e8f0;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 -2px 5px rgba(0,0,0,0.05);
+        }
+        .nav-button {
+            padding: 0.5rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .nav-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Estilos de tablas */
+        .table-container {
+            overflow-x: auto;
+            width: 100%;
+            max-width: 1000px; 
+            margin: 0 auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            font-size: 0.85rem; 
+        }
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 0.5rem; 
+            text-align: center;
+            vertical-align: middle;
+        }
+        th {
+            background-color: #FEE2E2; /* red-100 */
+            font-weight: 700;
+            color: #991B1B; /* red-800 */
+        }
+        .footer-th {
+            background-color: #475569;
+            color: white;
+            font-weight: bold;
+        }
+        
+        /* Estilos para Drag and Drop */
+        .draggable {
+            cursor: grab;
+            user-select: none;
+            padding: 0.75rem;
+            font-weight: bold;
+            border-radius: 0.5rem;
+            border-width: 2px;
+        }
+        .drop-target {
+            border: 2px dashed #cbd5e1;
+            transition: background-color 0.2s;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            background-color: #f8fafc; /* slate-50 */
+            min-height: 50px; /* Asegura que el área de drop sea visible */
+        }
+        .drop-target.over {
+            background-color: #fecaca; /* red-200 */
+        }
+        .correct {
+            border-color: #16a34a; /* green-600 */
+            background-color: #f8fafc; /* slate-50 */
+        }
+        .correct .draggable {
+            border-color: #16a34a; /* green-600 */
+        }
+    </style>
+</head>
+<body>
+
+    <main>
+        <!-- Slide 1: Carátula -->
+        <div id="slide-1" class="slide bg-red-700 text-white">
+            <div class="slide-content text-center">
+                <h1 class="text-5xl md:text-6xl font-black leading-tight mb-4">Introducción a la Historia del Perú</h1>
+                <p class="text-xl text-slate-200">Por: Alvaro Mandujano Ayala</p>
+                <p class="text-lg text-slate-300 mt-4">2025</p>
+            </div>
+        </div>
+
+        <!-- Slide 2: División de la Historia del Perú -->
+        <div id="slide-2" class="slide">
+            <div class="slide-content text-center">
+                <h2 class="slide-title">División de la Historia del Perú</h2>
+                <div class="space-y-6 max-w-2xl mx-auto">
+                    <div class="bg-red-50 border-l-4 border-red-600 text-red-900 p-6 rounded-lg text-left">
+                        <h3 class="font-bold text-2xl">Perú Pre-Hispánico</h3>
+                        <p class="text-lg">(9000 a.C - 1532)</p>
+                    </div>
+                    <div class="bg-red-50 border-l-4 border-red-600 text-red-900 p-6 rounded-lg text-left">
+                        <h3 class="font-bold text-2xl">Perú Virreinal - Colonial</h3>
+                        <p class="text-lg">(1532 - 1821)</p>
+                    </div>
+                    <div class="bg-red-50 border-l-4 border-red-600 text-red-900 p-6 rounded-lg text-left">
+                        <h3 class="font-bold text-2xl">Perú Republicano</h3>
+                        <p class="text-lg">(1821 - 2025)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Perú Pre-Hispánico -->
+        <div id="slide-3" class="slide">
+            <div class="slide-content text-center">
+                <h2 class="slide-title">Perú Pre-Hispánico</h2>
+                <h3 class="slide-subtitle">(9000 a.C - 1532)</h3>
+                <div class="space-y-4 text-2xl font-semibold text-slate-700">
+                    <p class="p-4 bg-slate-100 rounded-md">1. Comunidad Primitiva o Periodo Pre-Cerámico</p>
+                    <p class="p-4 bg-slate-100 rounded-md">2. Periodo de las Altas Culturas</p>
+                    <p class="p-4 bg-slate-100 rounded-md">3. Los Incas</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Comunidad Primitiva (Interactiva) -->
+        <div id="slide-4" class="slide">
+            <div class="slide-content text-center">
+                <h2 class="slide-title">Comunidad Primitiva o Periodo Pre-Cerámico</h2>
+                <div class="space-y-4 text-2xl font-semibold">
+                    <p class="interactive-link p-4 bg-red-100 text-red-800 rounded-md cursor-pointer hover:bg-red-200 transition-colors" data-target-slide="8">Periodo Lítico</p>
+                    <p class="interactive-link p-4 bg-red-100 text-red-800 rounded-md cursor-pointer hover:bg-red-200 transition-colors" data-target-slide="9">Periodo Arcaico Inferior</p>
+                    <p class="interactive-link p-4 bg-red-100 text-red-800 rounded-md cursor-pointer hover:bg-red-200 transition-colors" data-target-slide="10">Periodo Arcaico Superior</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Periodización del Perú Pre-hispánico -->
+        <div id="slide-5" class="slide">
+            <div class="slide-content">
+                <h2 class="slide-title">Periodización del Perú Pre-hispánico</h2>
+                <div class="table-container">
+                    <table>
+                        <tbody>
+                            <tr><td>HORIZONTE TARDÍO</td><td>Los Incas</td><td>IMPERIO INCA</td></tr>
+                            <tr><td>INTERMEDIO TARDÍO</td><td>Chachapoyas, Chimú, Chincha, Chankas, Huancas, Reinos Aymaras, Lambayeque.</td><td>SEGUNDO DESARROLLO REGIONAL</td></tr>
+                            <tr><td>HORIZONTE MEDIO</td><td>Wari</td><td>IMPERIO WARI</td></tr>
+                            <tr><td>INTERMEDIO TEMPRANO</td><td>Vicus, Nazca, Tiahuanaco, Moche, Huarpa, Recuay</td><td>PRIMER DESARROLLO REGIONAL</td></tr>
+                            <tr>
+                                <td rowspan="2">HORIZONTE TEMPRANO</td>
+                                <td>Paracas, Pucará* (culturas puentes)</td>
+                                <td>FORMATIVO SUPERIOR</td>
+                            </tr>
+                            <tr>
+                                <td>Chavín</td>
+                                <td>FORMATIVO MEDIO</td>
+                            </tr>
+                            <tr>
+                                <td>PERIODO INICIAL</td>
+                                <td>Garagay, Sechín, Wairajirca</td>
+                                <td>FORMATIVO INFERIOR</td>
+                            </tr>
+                            <tr>
+                                <td rowspan="3">PRE-CERÁMICO</td>
+                                <td>Huaca Prieta, Kotosh, Caral, Cerro Paloma</td>
+                                <td>ARCAICO SUPERIOR</td>
+                            </tr>
+                            <tr>
+                                <td>Piquimachay, Telarmachay, Guitarrero II, Nanchoc, Santo Domingo</td>
+                                <td>ARCAICO INFERIOR</td>
+                            </tr>
+                            <tr>
+                                <td>Paiján, Lauricocha, Toquepala, Chivateros, Pacaicasa, Guitarreros I</td>
+                                <td>LÍTICO</td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td class="footer-th">JOHN ROWE</td>
+                                <td class="bg-white border-white"></td>
+                                <td class="footer-th">GUILLERMO LUMBRERAS</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Horizontes e Intermedios -->
+        <div id="slide-6" class="slide">
+            <div class="slide-content text-center">
+                <h2 class="slide-title">Horizontes e Intermedios</h2>
+                <img src="img/memo.png"[Imagen de una mano mostrando la secuencia de Horizontes e Intermedios]" class="mx-auto max-h-[55vh]">
+            </div>
+        </div>
+
+        <!-- Slide 7: Resumen Comunidad Primitiva -->
+        <div id="slide-7" class="slide">
+            <div class="slide-content">
+                <h2 class="slide-title">1. Comunidad Primitiva o Periodo Pre-Cerámico</h2>
+                <div class="bg-slate-50 p-6 rounded-lg border border-slate-200 max-w-4xl mx-auto text-left">
+                    <ul class="list-disc pl-5 space-y-4 text-lg">
+                        <li>Los primeros humanos llegaron al Perú a fines del Pleistoceno (hace 15,000 - 20,000 años).</li>
+                        <li>Convivieron con megafauna hoy extinta como el megaterio, el tigre dientes de sable y el mastodonte.</li>
+                        <li>La organización social era igualitaria, basada en el parentesco y la cooperación comunal. Se utilizaban herramientas de piedra y se practicaba el trabajo colectivo.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Tabla Comparativa Pre-Cerámico -->
+        <div id="slide-8" class="slide">
+            <div class="slide-content">
+                <h2 class="slide-title">Evolución en el Periodo Pre-Cerámico</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>PERIODO</th>
+                                <th>ECONOMÍA</th>
+                                <th>MODO DE VIDA</th>
+                                <th>ORGANIZACIÓN SOCIAL</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="font-bold">LÍTICO</td>
+                                <td>Economía depredatoria (caza - recolección)</td>
+                                <td>Nómade</td>
+                                <td>Bandas</td>
+                            </tr>
+                            <tr>
+                                <td class="font-bold">ARCAICO INFERIOR</td>
+                                <td>Horticultura y domesticación de animales</td>
+                                <td>Semi-nómade</td>
+                                <td>Clanes</td>
+                            </tr>
+                            <tr>
+                                <td class="font-bold">ARCAICO SUPERIOR</td>
+                                <td>Agricultura y ganadería</td>
+                                <td>Sedentario</td>
+                                <td>Tribus</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Periodo Lítico -->
+        <div id="slide-9" class="slide">
+            <div class="slide-content">
+                <h2 class="slide-title">Periodo Lítico: Principales Hallazgos</h2>
+                <div class="table-container text-sm">
+                    <table>
+                        <thead><tr><th>Resto y Ubicación</th><th>Descubridor</th><th>Importancia</th></tr></thead>
+                        <tbody>
+                            <tr><td>Pacaicasa (Ayacucho)</td><td>Richard MacNeish</td><td>Herramientas líticas más antiguas del Perú (cuestionadas).</td></tr>
+                            <tr><td>Chivateros (Lima)</td><td>Edward Lanning</td><td>Cantera lítica más antigua del Perú.</td></tr>
+                            <tr><td>Toquepala (Tacna)</td><td>Emilio González</td><td>Pinturas rupestres más antiguas (escenas de caza - chaku).</td></tr>
+                            <tr><td>Paiján (La Libertad)</td><td>Rafael Larco Hoyle</td><td>Restos humanos más antiguos del Perú.</td></tr>
+                            <tr><td>Lauricocha (Huánuco)</td><td>Augusto Cardich</td><td>Restos humanos más antiguos de la sierra peruana.</td></tr>
+                            <tr><td>Guitarrero I (Áncash)</td><td>Thomas Lynch</td><td>Instrumentos líticos y restos de carbón usados en fogatas.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Periodo Arcaico Inferior -->
+        <div id="slide-10" class="slide">
+            <div class="slide-content">
+                <h2 class="slide-title">Periodo Arcaico Inferior: El Inicio de la Producción</h2>
+                <div class="table-container text-sm">
+                    <table>
+                        <thead><tr><th>Resto y Ubicación</th><th>Descubridor</th><th>Importancia</th></tr></thead>
+                        <tbody>
+                            <tr><td>Nanchoc (Cajamarca)</td><td>Tom Dillehay</td><td>Primer horticultor del Perú y de América (calabaza, maní).</td></tr>
+                            <tr><td>Santo Domingo (Ica)</td><td>Federico Engels</td><td>Aldea más antigua de la costa; primeras flautas de hueso.</td></tr>
+                            <tr><td>Piquimachay (Ayacucho)</td><td>Richard MacNeish</td><td>Primer domesticador del cuy.</td></tr>
+                            <tr><td>Telarmachay (Junín)</td><td>Danielle Lavallée</td><td>Primer pastor de camélidos (llamas y alpacas).</td></tr>
+                            <tr><td>Guitarrero II (Áncash)</td><td>Thomas Lynch</td><td>Horticultor de ají, frijol y pallares.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 11: Periodo Arcaico Superior -->
+        <div id="slide-11" class="slide">
+            <div class="slide-content">
+                <h2 class="slide-title">Periodo Arcaico Superior: La Revolución Agropecuaria</h2>
+                <div class="table-container text-sm">
+                    <table>
+                        <thead><tr><th>Resto y Ubicación</th><th>Descubridor</th><th>Importancia</th></tr></thead>
+                        <tbody>
+                            <tr><td>Caral (Lima)</td><td>Ruth Shady</td><td>Civilización más antigua del Perú y de América; estado prístino.</td></tr>
+                            <tr><td>Cerro Paloma (Lima)</td><td>Federico Engels</td><td>Primera construcción de uso público en piedra.</td></tr>
+                            <tr><td>Huaca Prieta (La Libertad)</td><td>Junius Bird</td><td>Primeros textiles de algodón decorados y mates pirograbados.</td></tr>
+                            <tr><td>Kotosh (Huánuco)</td><td>Seichi Izumi</td><td>Templo de las Manos Cruzadas: escultura religiosa más antigua.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 12: Actividad Interactiva - Lítico -->
+        <div id="slide-12" class="slide">
+            <div class="slide-content text-center">
+                <h2 class="slide-title">Actividad: Periodo Lítico</h2>
+                <p class="mb-4">Arrastra cada resto arqueológico a su descubrimiento correspondiente.</p>
+                <div class="grid grid-cols-2 gap-6 max-w-5xl mx-auto text-sm">
+                    <div class="space-y-2">
+                        <div id="litico-pacaicasa" draggable="true" class="draggable bg-red-200 text-red-800 border-red-400">Pacaicasa</div>
+                        <div id="litico-chivateros" draggable="true" class="draggable bg-blue-200 text-blue-800 border-blue-400">Chivateros</div>
+                        <div id="litico-toquepala" draggable="true" class="draggable bg-yellow-200 text-yellow-800 border-yellow-400">Toquepala</div>
+                        <div id="litico-paijan" draggable="true" class="draggable bg-green-200 text-green-800 border-green-400">Paiján</div>
+                        <div id="litico-lauricocha" draggable="true" class="draggable bg-purple-200 text-purple-800 border-purple-400">Lauricocha</div>
+                        <div id="litico-guitarrero1" draggable="true" class="draggable bg-orange-200 text-orange-800 border-orange-400">Guitarrero I</div>
+                    </div>
+                    <div class="space-y-2">
+                        <div data-accepts="litico-chivateros" class="drop-target">Cantera lítica más antigua del Perú</div>
+                        <div data-accepts="litico-paijan" class="drop-target">Restos Humanos más antiguos del Perú</div>
+                        <div data-accepts="litico-lauricocha" class="drop-target">Restos humanos más antiguos de la sierra</div>
+                        <div data-accepts="litico-pacaicasa" class="drop-target">Herramientas líticas más antiguas (cuestionadas)</div>
+                        <div data-accepts="litico-toquepala" class="drop-target">Pinturas rupestres más antiguas (chaku)</div>
+                        <div data-accepts="litico-guitarrero1" class="drop-target">Instrumentos líticos y restos de carbón</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 13: Actividad Interactiva - Arcaico Inferior -->
+        <div id="slide-13" class="slide">
+            <div class="slide-content text-center">
+                <h2 class="slide-title">Actividad: Arcaico Inferior</h2>
+                <p class="mb-4">Arrastra cada resto arqueológico a su descubrimiento correspondiente.</p>
+                <div class="grid grid-cols-2 gap-6 max-w-5xl mx-auto text-sm">
+                    <div class="space-y-2">
+                        <div id="arcaicoi-nanchoc" draggable="true" class="draggable bg-yellow-200 text-yellow-800 border-yellow-400">Nanchoc</div>
+                        <div id="arcaicoi-santodomingo" draggable="true" class="draggable bg-indigo-200 text-indigo-800 border-indigo-400">Santo Domingo</div>
+                        <div id="arcaicoi-piquimachay" draggable="true" class="draggable bg-pink-200 text-pink-800 border-pink-400">Piquimachay</div>
+                        <div id="arcaicoi-telarmachay" draggable="true" class="draggable bg-purple-200 text-purple-800 border-purple-400">Telarmachay</div>
+                        <div id="arcaicoi-guitarrero2" draggable="true" class="draggable bg-lime-200 text-lime-800 border-lime-400">Guitarrero II</div>
+                    </div>
+                    <div class="space-y-2">
+                        <div data-accepts="arcaicoi-telarmachay" class="drop-target">Primer pastor de camélidos</div>
+                        <div data-accepts="arcaicoi-santodomingo" class="drop-target">Aldea más antigua de la costa</div>
+                        <div data-accepts="arcaicoi-nanchoc" class="drop-target">Primer horticultor del Perú</div>
+                        <div data-accepts="arcaicoi-piquimachay" class="drop-target">Primer domesticador del cuy</div>
+                        <div data-accepts="arcaicoi-guitarrero2" class="drop-target">Horticultor de ají, frijol y pallares</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 14: Actividad Interactiva - Arcaico Superior -->
+        <div id="slide-14" class="slide">
+            <div class="slide-content text-center">
+                <h2 class="slide-title">Actividad: Arcaico Superior</h2>
+                <p class="mb-4">Arrastra cada resto arqueológico a su descubrimiento correspondiente.</p>
+                <div class="grid grid-cols-2 gap-6 max-w-5xl mx-auto text-sm">
+                    <div class="space-y-2">
+                        <div id="arcaicos-caral" draggable="true" class="draggable bg-teal-200 text-teal-800 border-teal-400">Caral</div>
+                        <div id="arcaicos-cerropaloma" draggable="true" class="draggable bg-gray-200 text-gray-800 border-gray-400">Cerro Paloma</div>
+                        <div id="arcaicos-huacaprieta" draggable="true" class="draggable bg-orange-200 text-orange-800 border-orange-400">Huaca Prieta</div>
+                        <div id="arcaicos-kotosh" draggable="true" class="draggable bg-cyan-200 text-cyan-800 border-cyan-400">Kotosh</div>
+                    </div>
+                    <div class="space-y-2">
+                        <div data-accepts="arcaicos-huacaprieta" class="drop-target">Primeros textiles de algodón</div>
+                        <div data-accepts="arcaicos-kotosh" class="drop-target">Templo de las Manos Cruzadas</div>
+                        <div data-accepts="arcaicos-caral" class="drop-target">Civilización más antigua de América</div>
+                        <div data-accepts="arcaicos-cerropaloma" class="drop-target">Primera construcción de uso público en piedra</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 15: Material Complementario -->
+        <div id="slide-15" class="slide">
+            <div class="slide-content text-center">
+                <h2 class="slide-title" style="color: #1e3a8a;">Material complementario sobre Comunidad Primitiva en el Perú</h2>
+                <h3 class="slide-subtitle" style="color: #334155;">Accede haciendo click:</h3>
+                <div class="flex justify-center items-center gap-8 mt-8">
+                    <!-- Enlace para Flashcards -->
+                    <a href="https://alvmand.github.io/flashcards-peru-ph/" target="_blank" class="w-48 h-48 bg-blue-900 text-white flex items-center justify-center text-3xl font-bold rounded-lg shadow-lg transform hover:scale-105 transition-transform">
+                        Flashcards
+                    </a>
+                    <!-- Enlace para Práctica Online -->
+                    <a href="#" target="_blank" class="w-48 h-48 bg-red-600 text-white flex items-center justify-center text-3xl font-bold rounded-lg shadow-lg transform hover:scale-105 transition-transform">
+                        Práctica Online
+                    </a>
+                    <!-- Enlace para Foro -->
+                    <a href="#" target="_blank" class="w-48 h-48 bg-green-500 text-white flex items-center justify-center text-3xl font-bold rounded-lg shadow-lg transform hover:scale-105 transition-transform text-center p-4">
+                        Foro de dudas y consultas
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <button id="prevBtn" class="nav-button bg-white text-red-700 border border-red-300 hover:bg-red-50">Anterior</button>
+        <div id="slideCounter" class="text-slate-600 font-semibold"></div>
+        <button id="nextBtn" class="nav-button bg-red-600 text-white hover:bg-red-700">Siguiente</button>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const slides = document.querySelectorAll('.slide');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const slideCounter = document.getElementById('slideCounter');
+            const interactiveLinks = document.querySelectorAll('.interactive-link');
+            let currentSlide = 0;
+
+            function showSlide(n) {
+                if (slides[currentSlide]) {
+                    slides[currentSlide].classList.remove('active');
+                }
+                currentSlide = n;
+                if (slides[currentSlide]) {
+                    slides[currentSlide].classList.add('active');
+                }
+                
+                if(slides[currentSlide].id === 'slide-1'){
+                    slides[currentSlide].classList.add('bg-red-700', 'text-white');
+                }
+
+                slideCounter.textContent = `Diapositiva ${currentSlide + 1} de ${slides.length}`;
+                prevBtn.disabled = currentSlide === 0;
+                nextBtn.disabled = currentSlide === slides.length - 1;
+            }
+
+            prevBtn.addEventListener('click', () => {
+                if (currentSlide > 0) {
+                    showSlide(currentSlide - 1);
+                }
+            });
+
+            nextBtn.addEventListener('click', () => {
+                if (currentSlide < slides.length - 1) {
+                    showSlide(currentSlide + 1);
+                }
+            });
+
+            interactiveLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    const targetSlideIndex = parseInt(link.dataset.targetSlide);
+                    if (!isNaN(targetSlideIndex) && targetSlideIndex < slides.length) {
+                        showSlide(targetSlideIndex);
+                    }
+                });
+            });
+
+            // Lógica de Drag and Drop
+            const draggables = document.querySelectorAll('.draggable');
+            const dropTargets = document.querySelectorAll('.drop-target');
+
+            draggables.forEach(draggable => {
+                draggable.addEventListener('dragstart', (e) => {
+                    e.dataTransfer.setData('text/plain', e.target.id);
+                    draggable.classList.add('opacity-50');
+                });
+
+                draggable.addEventListener('dragend', () => {
+                    draggable.classList.remove('opacity-50');
+                });
+            });
+
+            dropTargets.forEach(target => {
+                target.addEventListener('dragover', e => {
+                    e.preventDefault();
+                    target.classList.add('over');
+                });
+
+                target.addEventListener('dragleave', () => {
+                    target.classList.remove('over');
+                });
+
+                target.addEventListener('drop', e => {
+                    e.preventDefault();
+                    target.classList.remove('over');
+                    const id = e.dataTransfer.getData('text/plain');
+                    if (target.dataset.accepts === id) {
+                        const draggableElement = document.getElementById(id);
+                        target.innerHTML = ''; // Limpiar el contenido del target
+                        target.appendChild(draggableElement);
+                        target.classList.add('correct');
+                        draggableElement.setAttribute('draggable', 'false');
+                        draggableElement.style.cursor = 'default';
+                    }
+                });
+            });
+            
+            showSlide(0);
+        });
+    </script>
+</body>
+</html>
+
